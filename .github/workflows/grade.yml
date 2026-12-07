@@ -1,0 +1,35 @@
+name: Autograde distributed chat lab
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Student Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Test Dependencies
+        run: pip install pytest requests
+
+      - name: Start Multi-Node Docker Cluster
+        run: docker compose up --build -d
+
+      - name: Wait for Nodes to Initialize
+        run: sleep 5
+
+      - name: Run Automated Verification Tests
+        run: pytest -v test_modifications.py
+
+      - name: Tear Down Cluster
+        if: always()
+        run: docker compose down
