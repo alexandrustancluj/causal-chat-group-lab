@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ node_name }}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 750px; margin: 2rem auto; padding: 0 1rem; background: #f8fafc; }
+        .header { display: flex; justify-content: space-between; align-items: center; background: #1e293b; color: white; padding: 1rem 1.5rem; border-radius: 8px; }
+        .badge { background: #3b82f6; padding: 0.3rem 0.7rem; border-radius: 999px; font-family: monospace; font-size: 0.95rem; }
+        .panel { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+        .msg { padding: 0.6rem; border-bottom: 1px solid #f1f5f9; }
+        .msg:last-child { border-bottom: none; }
+        .meta { font-size: 0.8rem; color: #64748b; font-family: monospace; }
+        .buffered { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 0.5rem; margin-bottom: 0.4rem; }
+        textarea { width: 100%; height: 70px; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 1rem; }
+        .actions { display: flex; justify-content: space-between; margin-top: 0.5rem; }
+        button { background: #2563eb; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
+        button:hover { background: #1d4ed8; }
+        button.reset { background: #64748b; }
+        button.reset:hover { background: #475569; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div><strong>{{ node_name }}</strong></div>
+        <div class="badge" id="vc">VC: [0, 0, 0]</div>
+    </div>
+
+    <div class="panel">
+        <textarea id="textInput" placeholder="Write a message from {{ node_name }}..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendMessage();}"></textarea>
+        <div class="actions">
+            <button onclick="sendMessage()">Send Message</button>
+            <button class="reset" onclick="resetCluster()">Reset All Nodes</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Delivered Chat Feed</h3>
+        <div id="feed"><em>No messages yet...</em></div>
+    </div>
+
+    <div class="panel">
+        <h3>Hold-Back Queue (Waiting for Causal Dependencies)</h3>
+        <div id="queue"><em>Empty</em></div>
+    </div>
+
+    <script>
+        async function sendMessage() {
+            const box = document.getElementById('textInput');
+            const text = box.value.trim();
+            if (!text) return;
+            box.value = '';
+            await fetch('/send', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ text })
+            });
+            refreshState();
+        }
+
+        async function resetCluster() {
+            await fetch('/reset_all', { method: 'POST' });
+            refreshState();
+        }
+
+        async function refreshState() {
+            const res = await fetch('/state');
+            const data = await res.json();
+            document.getElementById('vc').innerText = 'VC: ' + JSON.stringify(data.vc);
+            
+            const feed = document.getElementById('feed');
+            feed.innerHTML = data.delivered.length ? data.delivered.map(m => 
+                `<div class="msg"><div class="meta">${m.sender_name} | VC: ${JSON.stringify(m.vc)}</div><div>${m.text}</div></div>`
+            ).join('') : '<em>No messages yet...</em>';
+
+            const queue = document.getElementById('queue');
+            queue.innerHTML = data.queue.length ? data.queue.map(m => 
+                `<div class="buffered"><div class="meta">Buffered from ${m.sender_name} | Msg VC: ${JSON.stringify(m.vc)}</div><div>${m.text}</div></div>`
+            ).join('') : '<em>Empty</em>';
+        }
+
+        setInterval(refreshState, 400);
+        refreshState();
+    </script>
+</body>
+</html>

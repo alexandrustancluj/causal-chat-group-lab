@@ -1,0 +1,28 @@
+services:
+  node0:
+    build: .
+    environment:
+      - NODE_ID=0
+      - NODE_NAME=Node 1 (US-East)
+      - PEERS=http://node1:5000,http://node2:5000
+      - DELAY_TO_NODE_2=4.0
+    ports:
+      - "5001:5000"
+
+  node1:
+    build: .
+    environment:
+      - NODE_ID=1
+      - NODE_NAME=Node 2 (EU-Central)
+      - PEERS=http://node0:5000,http://node2:5000
+    ports:
+      - "5002:5000"
+
+  node2:
+    build: .
+    environment:
+      - NODE_ID=2
+      - NODE_NAME=Node 3 (Asia-Pacific)
+      - PEERS=http://node0:5000,http://node1:5000
+    ports:
+      - "5003:5000"
