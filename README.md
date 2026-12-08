@@ -1,4 +1,4 @@
-# Causally ordered distributed chat cluster with vector clocks
+# Causally ordered chat cluster through vector clocks
 
 In this assignment, you will run a multi-node distributed chat cluster inside **Codespaces**, observe how network delays violate causal ordering, and extend the system to handle scaling, tie-breaking, packet loss, and runtime chaos controls.
 
