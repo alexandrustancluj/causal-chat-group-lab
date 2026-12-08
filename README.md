@@ -8,11 +8,11 @@ In this assignment, you will run a multi-node distributed chat cluster inside **
 
 The cluster consists of **3 regional chat servers** running in separate Docker containers connected over an internal bridge network (`net_default`):
 
-* **Node 1 (`node0` — Port `5001`):** Canada *(configured with a 4-second outbound delay to Node 3)*
+* **Node 1 (`node0` — Port `5001`):** Canada *(configured with a X-second outbound delay to Node 3)*
 * **Node 2 (`node1` — Port `5002`):** Romania
 * **Node 3 (`node2` — Port `5003`):** Japan
 
-Each node exposes a web interface where you can post messages, view your node's current **Vector Clock**, and inspect the **Hold-Back Queue** (messages waiting for missing causal dependencies before being displayed). The cluster also includes a **background anti-entropy recovery loop** that automatically syncs missing messages from peers (`/history`) if any message waits in the Hold-Back Queue for more than **5 seconds**.
+Each node exposes a web interface where you can post messages, view your node's current **Vector Clock**, and inspect the **Hold-Back Queue** (messages waiting for missing causal dependencies before being displayed). The cluster also includes a **background anti-entropy recovery loop** that automatically syncs missing messages from peers (`/history`) if any message waits in the Hold-Back Queue for more than **Y seconds**.
 
 ---
 
