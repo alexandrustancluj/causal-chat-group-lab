@@ -1,10 +1,16 @@
 {
   "name": "Causal Chat Lab",
-  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "image": "python:3.11",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "moby": false
+    }
   },
-  "forwardPorts": [5001, 5002, 5003],
+  "forwardPorts": [
+    5001,
+    5002,
+    5003
+  ],
   "portsAttributes": {
     "5001": { "label": "Node 1 Web UI", "onAutoForward": "notify" },
     "5002": { "label": "Node 2 Web UI", "onAutoForward": "notify" },
