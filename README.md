@@ -16,7 +16,7 @@ Each node exposes a web interface where you can post messages, view your node's 
 
 ---
 
-## 2. Running the demo in Codespaces
+## 2. Running in Codespaces
 
 ### Step 1: Launch the cluster
 Open the Codespaces terminal and start all three containers:
