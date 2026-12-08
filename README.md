@@ -70,7 +70,7 @@ docker network disconnect net_default node2
 
 #### 4. Observe Causal Waiting & Anti-Entropy Recovery on Node 3 (`5003`)
 * **Immediate Buffering (`Hold-Back Queue`):** Node 3 receives $M_2$ (`Msg VC: [1, 1, 0]`), compares it against its own `Local VC: [0, 0, 0]`, and sees that $M_2$ depends on Node 1's missing question (`msg_vc[0] = 1 > local_vc[0] = 0`). Node 3 places `"I'm in! What time?"` in the **Hold-Back Queue**.
-* **Automatic Recovery after ~5 Seconds:** Because $M_1$ was missed during the disconnection, $M_2$ waits in the Hold-Back Queue until the 5-second timeout triggers the background **anti-entropy loop**. Node 3 automatically fetches $M_1$ (`"Anyone free for a movie tonight?"`) from its peers' `/history`, delivers $M_1$ first, and immediately releases $M_2$ in valid causal order without any duplicates.
+* **Automatic Recovery after ~5 Seconds:** Because $M_1$ was missed during the disconnection, $M_2$ waits in the Hold-Back Queue until the 5-second timeout triggers the background **anti-entropy loop**. Node 3 automatically fetches $M_1$ (`"Anyone free for a movie next week?"`) from its peers' `/history`, delivers $M_1$ first, and immediately releases $M_2$ in valid causal order without any duplicates.
 
 ---
 
