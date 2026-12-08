@@ -26,3 +26,7 @@ services:
       - PEERS=http://node0:5000,http://node1:5000
     ports:
       - "5003:5000"
+
+networks:
+  default:
+    name: net_default
