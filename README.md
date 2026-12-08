@@ -45,7 +45,7 @@ Once you understand the baseline behavior, implement the following **four modifi
 
 ### Exercise 1: Dynamic Scaling to 4 Nodes
 Currently, `NUM_NODES = 3` is hardcoded in `app.py`.
-* **Task:** Add a fourth service (`node3`, named `Node 4 (South America)`) on host port **`5004`** in `docker-compose.yml` and update all `PEERS` lists.
+* **Task:** Add a fourth service (`node3`, named `Node 4 (Brasil)`) on host port **`5004`** in `docker-compose.yml` and update all `PEERS` lists.
 * **Requirement:** Remove the hardcoded `NUM_NODES = 3` in `app.py` so every node dynamically determines the cluster size from its environment configuration (e.g., `len(PEERS) + 1`). All nodes must display and sync a 4-element Vector Clock (`[0, 0, 0, 0]`).
 
 ### Exercise 2: Total Causal Ordering / Tie-Breaking
