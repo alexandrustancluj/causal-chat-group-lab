@@ -6,7 +6,7 @@ services:
       - NODE_ID=0
       - NODE_NAME=Node 1 (Canada)
       - PEERS=http://node1:5000,http://node2:5000
-      - DELAY_TO_NODE_2=4.0
+      - DELAY_TO_NODE_2=20.0
     ports:
       - "5001:5000"
 
